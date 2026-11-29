@@ -19,7 +19,7 @@ namespace CSharpBasics
 
             Console.WriteLine(age.GetType());  //  System.Int32
 
-            Console.WriteLine(typeof(string));
+            Console.WriteLine(typeof(string));  //System.String 
             Console.ReadKey();
         }
     }
