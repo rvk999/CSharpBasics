@@ -76,19 +76,107 @@ namespace CSharpBasics
 
             string fileName = "Shipment.xml";
 
-            Console.WriteLine(fileName.StartsWith("Shipment"));
-            Console.WriteLine(fileName.EndsWith(".xml"));
+            Console.WriteLine(fileName.StartsWith("Shipment")); //TRUE
+            Console.WriteLine(fileName.EndsWith(".xml")); //TRUE
 
-           // Split(char separator): Breaks a string into an array of substrings based on a delimiter character.
+            // Split(char separator): Breaks a string into an array of substrings based on a delimiter character.
 
             //string.Join(string separator, IEnumerable values): The exact opposite of Split; combines an array or list of strings into a single string, separated by a delimiter.
 
-
+   
 
             string csv = "apple,banana,orange";
             string[] fruits = csv.Split(',');             // ["apple", "banana", "orange"]
 
+            foreach(var fruit in fruits)
+            {
+                Console.WriteLine(fruit);
+            }
             string joined = string.Join(" | ", fruits);   // "apple | banana | orange"
+
+            Console.WriteLine(joined);
+
+            //IndexOf(string value): Returns the zero-based index of the first occurrence of a substring. Returns -1 if not found.
+
+            // LastIndexOf(string value): Returns the index of the last occurrence.
+
+
+            string path = "C:/Documents/report.pdf";
+
+            bool isPdf = path.EndsWith(".pdf");           // True
+            bool hasDocs = path.Contains("Documents");    // True
+            int slashIndex = path.IndexOf("/");           // 2
+            int lastindex = path.LastIndexOf("/");     // 12
+
+            Console.WriteLine(isPdf);
+            Console.WriteLine(hasDocs);
+            Console.WriteLine(slashIndex);
+            Console.WriteLine(lastindex);
+            Console.ReadKey();
+
+            //Equals() compares strings for equality.
+            string a = "Ravi";
+            string b = "ravi";
+
+            Console.WriteLine(a.Equals(b));  //false
+
+            Console.WriteLine(
+                a.Equals(b, StringComparison.OrdinalIgnoreCase)); //true
+
+            //   string.IsNullOrEmpty(string value): Returns true if the string is null or ""(empty).
+
+            //   string.IsNullOrWhiteSpace(string value): Returns true if the string is null, empty, or consists only of whitespace characters(spaces, tabs, newlines).
+
+            string input1 = null;
+            string input2 = "   ";
+            string input3 = "Data";
+
+            bool check1 = string.IsNullOrEmpty(input1);         // True
+            bool check2 = string.IsNullOrWhiteSpace(input2);    // True
+            bool check3 = string.IsNullOrWhiteSpace(input3);    // False
+
+            string? a1 = null;
+            string b1 = "";
+            string c1 = "   ";
+
+            Console.WriteLine(string.IsNullOrEmpty(a1));  //true
+            Console.WriteLine(string.IsNullOrEmpty(b1));  //true
+            Console.WriteLine(string.IsNullOrEmpty(c1));  //false
+
+            Console.WriteLine(string.IsNullOrWhiteSpace(c1)); //true
+
+            //Strings are immutable in C#. This means their content cannot be changed after creation.
+            //Strings are immutable, which means we are creating new memory every time instead of working on existing memory.
+            string str = string.Empty;
+
+            for (int i = 0; i < 1000; i++)
+            {
+                str += "Modified ";
+            }
+
+            string name5 = "Ravi";
+
+            name = name5.Replace("Ravi", "Kiran");
+
+            Console.WriteLine(name5);
+            //StringBuilder is a mutable type, that means we are using the same memory location and keep on appending/modifying the stuff to one instance
+            StringBuilder strB = new StringBuilder();
+
+            for (int i = 0; i < 10000; i++)
+            {
+                strB.Append("Modified ");
+            }
+
+   
+
+
+            StringBuilder sb = new StringBuilder();
+
+            sb.Append("Hello");
+            sb.Append(" ");
+            sb.Append("Ravi");
+
+            Console.WriteLine(sb.ToString());
         }
     }
 }
